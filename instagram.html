@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@studio.gt4 — Vista previa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --negro:#0A0A0A; --arena:#D9BBA8; --arena-soft:#F5EDE7; --linea:#DBDBDB; --t2:#737373; --link:#00376B; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#F4F2F0; color:#000; font-family:Inter, -apple-system, system-ui, sans-serif; font-size:14px; padding:28px 16px 60px; }
+    .page-h { text-align:center; margin-bottom:24px; }
+    .page-h h1 { font-family:Anton, sans-serif; font-weight:400; font-size:40px; text-transform:uppercase; letter-spacing:.01em; }
+    .page-h p { color:var(--t2); font-size:13px; margin-top:4px; }
+    .layout { display:flex; gap:44px; justify-content:center; align-items:flex-start; flex-wrap:wrap; }
+
+    .phone { width:400px; max-width:100%; height:820px; max-height:88vh; background:#fff; border:10px solid #111; border-radius:44px; overflow:hidden; position:relative; box-shadow:0 30px 70px rgba(0,0,0,.2); display:flex; flex-direction:column; }
+    .status { height:34px; flex:none; display:flex; justify-content:space-between; align-items:center; padding:0 26px; font-size:13px; font-weight:600; }
+    .scroll { flex:1; overflow-y:auto; scrollbar-width:none; }
+    .scroll::-webkit-scrollbar { display:none; }
+    .nav { display:flex; justify-content:space-between; align-items:center; padding:6px 16px 10px; }
+    .nav b { font-size:20px; font-weight:700; letter-spacing:-.01em; }
+    .nav span { font-size:20px; }
+    .prof { display:flex; align-items:center; gap:24px; padding:4px 16px 12px; }
+    .avatar { width:86px; height:86px; border-radius:50%; flex:none; padding:3px; background:linear-gradient(45deg, #B8957F, #D9BBA8, #0A0A0A); }
+    .avatar div { width:100%; height:100%; border-radius:50%; background:var(--negro); border:3px solid #fff; display:grid; place-items:center; }
+    .avatar div { overflow:hidden; }
+    .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hl { cursor:pointer; background:none; border:0; font:inherit; color:inherit; }
+    .hl i img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+    .hl.off { cursor:default; }
+    /* visor de historias */
+    .story { position:absolute; inset:0; background:#000; z-index:8; display:none; flex-direction:column; }
+    .story.on { display:flex; }
+    .story .media { position:relative; flex:1; overflow:hidden; }
+    .story #stImg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+    .story .bars { position:absolute; left:8px; right:8px; top:42px; display:flex; gap:3px; z-index:3; }
+    .story .bars span { flex:1; height:2px; background:rgba(255,255,255,.35); border-radius:2px; overflow:hidden; }
+    .story .bars span i { display:block; height:100%; width:0; background:#fff; }
+    .story .who { position:absolute; left:12px; right:12px; top:54px; display:flex; align-items:center; gap:8px; color:#fff; z-index:3; font-size:13px; }
+    .story .who img { width:28px; height:28px; border-radius:50%; }
+    .story .who small { color:rgba(255,255,255,.7); }
+    .story .who button { margin-left:auto; background:none; border:0; color:#fff; font-size:26px; line-height:1; cursor:pointer; }
+    .story .tap { position:absolute; top:0; bottom:0; width:35%; z-index:2; background:none; border:0; cursor:pointer; }
+    .story .tap.l { left:0; } .story .tap.r { right:0; width:65%; }
+    .story .reply { flex:none; display:flex; gap:10px; align-items:center; padding:10px 12px 14px; }
+    .story .reply span { flex:1; border:1px solid rgba(255,255,255,.5); border-radius:22px; color:rgba(255,255,255,.75); padding:9px 14px; font-size:13px; }
+    .story .reply b { color:#fff; font-size:20px; font-weight:400; }
+    .hlgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+    .hlgrid button { background:none; border:0; cursor:pointer; text-align:center; font-size:11px; color:#222; font-family:inherit; }
+    .hlgrid img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; margin-bottom:4px; }
+    .stats { flex:1; display:flex; justify-content:space-around; gap:8px; text-align:center; }
+    .stats b { display:block; font-size:16px; font-weight:700; }
+    .stats span { font-size:13px; }
+    .bio { padding:0 16px 12px; font-size:14px; line-height:1.38; }
+    .bio .n { font-weight:600; }
+    .bio .c { color:var(--t2); }
+    .bio .l { color:var(--link); font-weight:500; }
+    .acts { display:flex; gap:6px; padding:0 16px 14px; }
+    .acts span { flex:1; text-align:center; background:#EFEFEF; border-radius:8px; padding:7px 0; font-weight:600; font-size:14px; }
+    .acts span.pri { background:#0095F6; color:#fff; }
+    .hls { display:flex; gap:14px; padding:2px 16px 16px; overflow-x:auto; scrollbar-width:none; }
+    .hls::-webkit-scrollbar { display:none; }
+    .hl { text-align:center; font-size:12px; flex:none; width:66px; }
+    .hl i { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; border:1px solid var(--linea); padding:3px; margin-bottom:5px; }
+    .hl i em { width:100%; height:100%; border-radius:50%; display:grid; place-items:center; font-style:normal; font-family:"JetBrains Mono", monospace; font-size:8px; letter-spacing:.14em; text-transform:uppercase; }
+    .tabs { display:flex; border-top:1px solid var(--linea); position:sticky; top:0; background:#fff; z-index:2; }
+    .tabs button { flex:1; background:none; border:0; padding:11px 0; font-size:16px; color:var(--t2); cursor:pointer; border-bottom:1px solid transparent; }
+    .tabs button.on { color:#000; border-bottom-color:#000; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .grid button { position:relative; aspect-ratio:3/4; border:0; padding:0; cursor:pointer; background:#eee; overflow:hidden; }
+    .grid img { width:100%; height:100%; object-fit:cover; display:block; transition:opacity .2s; }
+    .grid button:hover img { opacity:.86; }
+    .grid .car { position:absolute; right:7px; top:7px; width:15px; height:15px; }
+    .grid .car::before, .grid .car::after { content:""; position:absolute; width:10px; height:10px; border:2px solid #fff; border-radius:2px; box-shadow:0 0 3px rgba(0,0,0,.35); }
+    .grid .car::before { left:0; top:4px; }
+    .grid .car::after { left:4px; top:0; }
+    .reels { padding:40px 24px; text-align:center; color:var(--t2); font-size:13px; line-height:1.5; display:none; }
+    .bottom { height:50px; flex:none; border-top:1px solid var(--linea); display:flex; justify-content:space-around; align-items:center; font-size:20px; background:#fff; }
+
+    .post { position:absolute; inset:34px 0 0; background:#fff; display:none; flex-direction:column; z-index:5; }
+    .post.on { display:flex; }
+    .post .top { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #f0f0f0; }
+    .post .top button { background:none; border:0; font-size:24px; cursor:pointer; line-height:1; }
+    .post .top .mini { width:32px; height:32px; border-radius:50%; background:var(--negro); display:grid; place-items:center; }
+    .post .top .mini img { width:56%; filter:invert(1); }
+    .post .top b { font-size:14px; }
+    .post .body { flex:1; overflow-y:auto; scrollbar-width:none; }
+    .slides { position:relative; aspect-ratio:3/4; overflow:hidden; background:#000; }
+    .track { display:flex; height:100%; transition:transform .3s ease; }
+    .track img { width:100%; height:100%; flex:none; object-fit:cover; }
+    .arrow { position:absolute; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.88); border:0; font-size:15px; cursor:pointer; }
+    .arrow.l { left:8px; } .arrow.r { right:8px; }
+    .badge { position:absolute; right:10px; top:10px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; padding:3px 9px; border-radius:12px; }
+    .dots { display:flex; justify-content:center; gap:4px; padding:8px 0 2px; min-height:16px; }
+    .dots i { width:6px; height:6px; border-radius:50%; background:#c7c7c7; }
+    .dots i.on { background:#0095F6; }
+    .icons { display:flex; gap:16px; padding:6px 14px; font-size:22px; }
+    .icons span:last-child { margin-left:auto; }
+    .cap { padding:2px 14px 18px; font-size:14px; line-height:1.42; }
+    .cap .tags { color:var(--link); }
+    .cap .meta { color:var(--t2); font-size:11px; margin-top:8px; font-family:"JetBrains Mono", monospace; letter-spacing:.06em; }
+
+    .side { width:440px; max-width:100%; }
+    .card { background:#fff; border:1px solid #e6e2de; padding:20px; margin-bottom:16px; }
+    .card h2 { font-family:Anton, sans-serif; font-weight:400; text-transform:uppercase; font-size:22px; letter-spacing:.01em; margin-bottom:10px; }
+    .card p, .card li { font-size:13px; line-height:1.5; color:#222; }
+    .card ul { padding-left:18px; }
+    .cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .cmp div { font-size:12px; line-height:1.45; background:#F7F5F3; padding:10px; }
+    .cmp b { display:block; font-family:"JetBrains Mono", monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; color:var(--t2); }
+    .order { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin-top:8px; }
+    .order img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .note { font-size:11px; color:var(--t2); line-height:1.5; }
+    @media (max-width:460px) { .prof { gap:14px; } .avatar { width:74px; height:74px; } .stats span { font-size:11px; } .phone { height:780px; border-width:6px; border-radius:28px; } .page-h h1 { font-size:30px; } .cmp { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="page-h">
+    <h1>@studio.gt4</h1>
+    <p>Perfil publicado · 15 posts + 2 carruseles + 7 destacadas · toca un post o una destacada para abrirla</p>
+  </header>
+
+  <div class="layout">
+    <div class="phone" aria-label="Simulación del perfil de Instagram">
+      <div class="status"><span>9:41</span><span>●●● ◔</span></div>
+      <div class="scroll" id="scroll">
+        <div class="nav"><b>studio.gt4 ⌄</b><span>＋ ☰</span></div>
+        <div class="prof">
+          <div class="avatar"><div><img src="assets/ig/foto-perfil.jpg" alt="Monograma GT"></div></div>
+          <div class="stats"><div><b>15</b><span>publicaciones</span></div><div><b>107</b><span>seguidores</span></div><div><b>1</b><span>seguido</span></div></div>
+        </div>
+        <div class="bio">
+          <div class="n">GT Studio · Ropa urbana</div>
+          <div class="c">Marca de ropa</div>
+          GT Original · Studio · Blank · Kids Club<br>
+          Básicas con volumen y bordado propio.<br>
+          Envíos a todo Chile · Detalle y por mayor<br>
+          Cotiza por DM ↓<br>
+          <span class="l">🔗 tienda (link al publicar la web)</span>
+        </div>
+        <div class="acts"><span class="pri">Seguir</span><span>Mensaje</span><span>⌄</span></div>
+        <div class="hls" id="hls"></div>
+        <div class="tabs"><button class="on" data-tab="grid" aria-label="Publicaciones">▦</button><button data-tab="reels" aria-label="Reels">▷</button><button data-tab="tag" aria-label="Etiquetas">☺</button></div>
+        <div class="grid" id="grid"></div>
+        <div class="reels" id="reels">Reels: siguiente etapa. Ideas en la estrategia: la prenda girando, "4 colores en 10 segundos", macro del bordado y unboxing.</div>
+      </div>
+      <div class="bottom"><span>⌂</span><span>⌕</span><span>⊕</span><span>▷</span><span>◯</span></div>
+
+      <div class="post" id="post">
+        <div class="top"><button id="back" aria-label="Volver">‹</button><span class="mini"><img src="assets/img/logo-monograma.svg" alt=""></span><b>studio.gt4</b></div>
+        <div class="body">
+          <div class="slides"><div class="track" id="track"></div><button class="arrow l" id="prev" aria-label="Anterior">‹</button><button class="arrow r" id="next" aria-label="Siguiente">›</button><span class="badge" id="badge"></span></div>
+          <div class="dots" id="dots"></div>
+          <div class="icons"><span>♡</span><span>💬</span><span>➤</span><span>⌑</span></div>
+          <div class="cap" id="cap"></div>
+        </div>
+      </div>
+
+      <div class="story" id="story" aria-label="Historia destacada">
+        <div class="media">
+          <img id="stImg" src="" alt="">
+          <div class="bars" id="stBars"></div>
+          <div class="who"><img src="assets/ig/foto-perfil.jpg" alt=""><b>studio.gt4</b><small id="stName"></small><button id="stClose" aria-label="Cerrar">×</button></div>
+          <button class="tap l" id="stPrev" aria-label="Anterior"></button>
+          <button class="tap r" id="stNext" aria-label="Siguiente"></button>
+        </div>
+        <div class="reply"><span>Enviar mensaje…</span><b>♡</b><b>➤</b></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h2>Bio: antes y después</h2>
+        <div class="cmp">
+          <div><b>Hoy</b>GT studio<br>GT STUDIO<br>Diseños • Calidad • Estilo 🚀<br>📦 Envíos a todo Chile<br>📩 Cotiza por DM</div>
+          <div><b>Propuesta</b>GT Studio · Ropa urbana<br>GT Original · Studio · Blank · Kids Club<br>Básicas con volumen y bordado propio.<br>Envíos a todo Chile · Detalle y por mayor<br>Cotiza por DM ↓</div>
+        </div>
+        <p class="note" style="margin-top:10px">"Ropa urbana" en el nombre ayuda a aparecer en las búsquedas de Instagram. Menos emojis, la misma información.</p>
+      </div>
+      <div class="card">
+        <h2>Cómo se lee la grilla</h2>
+        <ul>
+          <li><b>Izquierda:</b> modelo en hormigón (la actitud).</li>
+          <li><b>Centro:</b> producto sobre gris (lo que se vende).</li>
+          <li><b>Derecha:</b> texto o detalle (la marca).</li>
+          <li>Cada fila presenta una línea: Studio y Original, Original, Kids, Blank y Studio.</li>
+          <li>Formato <b>3:4 (1080×1440)</b>: Instagram ya no recorta la grilla.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Orden de publicación</h2>
+        <p>Del 15 al 01: el 15 primero y el 01 al final (queda arriba a la izquierda). Uno por día, o de a 3 para completar una fila.</p>
+        <div class="order" id="order"></div>
+      </div>
+      <div class="card">
+        <h2>Historias destacadas</h2>
+        <p>Toca un círculo en el teléfono (o una historia aquí) para verla como en Instagram. Orden: Envíos, Comprar, Por mayor, Original, Studio, Blank, Kids y Clientes.</p>
+        <div class="hlgrid" id="hlgrid"></div>
+        <p class="note" style="margin-top:10px">Se suben desde la app del teléfono (Instagram web no permite historias). Archivos y pasos: 01-BRANDING/instagram/PARA-SUBIR-DESTACADAS/.</p>
+      </div>
+      <div class="card">
+        <h2>Estado en la cuenta</h2>
+        <ul>
+          <li><b>Hecho (02-12-2026):</b> nombre, bio, foto de perfil con el monograma y los 15 posts publicados.</li>
+          <li><b>Pendiente, desde la app:</b> subir las destacadas y archivar los posts antiguos.</li>
+        </ul>
+      </div>
+      <p class="note">Imágenes generadas con IA (Artlist) a partir de las prendas reales; provisionales hasta una sesión de fotos (P-40). Publicadas con la etiqueta de IA de Instagram.</p>
+    </aside>
+  </div>
+
+<script>
+(function () {
+  var P = [
+    {"s":["f01"],"c":"Buzos y conjuntos para el día a día, diseñados para la ciudad.","t":"#GTStudio #ropaurbana #streetwearchile #modachile #santiagodechile"},
+    {"s":["f02","a2","a3","a4","a5","a6"],"c":"Polera logo frontal en cuatro colores: negra, grafito, café y arena. Desliza para ver todas las vistas. Cotiza por DM.","t":"#GTOriginal #poleras #ropaurbana #streetwearchile #emprendimientochileno"},
+    {"s":["f03"],"c":"Así parte GT Original: diseño propio y bordado tono sobre tono.","t":"#GTOriginal #ropaurbana #modachile #streetwearchile"},
+    {"s":["f04"],"c":"Oversize, con bordado en la espalda.","t":"#GTOriginal #oversize #poleraoversize #streetwearchile"},
+    {"s":["f05"],"c":"El detalle está en el bordado: tono sobre tono.","t":"#GTOriginal #bordado #ropaurbana #modachile"},
+    {"s":["f06"],"c":"Pantalón de buzo pierna ancha, en felpa gruesa, con monograma bordado atrás.","t":"#GTStudio #buzo #pantalondebuzo #streetwearchile"},
+    {"s":["f07"],"c":"GT Kids Club: poleras para niñas y niños de 2 a 8 años.","t":"#GTKidsClub #ropainfantil #modainfantilchile #ropaniños"},
+    {"s":["f08"],"c":"Polera Kids en cinco colores: crema, rosada, blanca, fucsia y negra.<br><br>100% algodón · Tallas 2 a 8 años · $3.800 c/u o 2 por $7.000. Cotiza por DM.","t":"#GTKidsClub #ropainfantil #modainfantilchile"},
+    {"s":["f09"],"c":"Hechos para moverse.","t":"#GTKidsClub #ropainfantil #modainfantilchile"},
+    {"s":["f10"],"c":"GT Blank: básicas con volumen, sin logo.","t":"#GTBlank #polerabasica #poleraslisas #ropaurbana"},
+    {"s":["f11"],"c":"Seis colores, al detalle y por mayor.","t":"#GTBlank #poleraslisas #ropapormayor #pymeschile"},
+    {"s":["f12"],"c":"Para tu marca, tu taller o tu equipo: cotizaciones por mayor por DM.","t":"#GTBlank #ropapormayor #poleraspormayor #pymeschile #emprendimientochileno"},
+    {"s":["f13"],"c":"Conjuntos GT Studio, listos para combinar.","t":"#GTStudio #conjunto #streetwearchile #modachile"},
+    {"s":["f14","b2","b3","b4","b5"],"c":"Polera lisa + short. Combínalo como quieras: crema o gris, con short negro o del color que prefieras.","t":"#GTStudio #conjunto #ropaurbana #modachile"},
+    {"s":["f15"],"c":"Envíos a todo Chile, de Arica a Punta Arenas. Cotiza por DM.","t":"#GTStudio #enviosatodochile #ropaurbana #chile"}
+  ];
+  var src = function (id) { return "assets/ig/" + id + ".jpg"; };
+  var grid = document.getElementById("grid"), order = document.getElementById("order");
+  P.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", "Abrir publicación " + (i + 1));
+    b.innerHTML = '<img src="' + src(p.s[0]) + '" alt="" loading="lazy">' + (p.s.length > 1 ? '<span class="car"></span>' : "");
+    b.addEventListener("click", function () { open(i); });
+    grid.appendChild(b);
+  });
+  P.slice().reverse().forEach(function (p) { var im = document.createElement("img"); im.src = src(p.s[0]); im.alt = ""; order.appendChild(im); });
+
+  var post = document.getElementById("post"), track = document.getElementById("track"), dots = document.getElementById("dots"),
+      badge = document.getElementById("badge"), cap = document.getElementById("cap"), cur = 0, n = 1;
+  function render() {
+    track.style.transform = "translateX(" + (-cur * 100) + "%)";
+    [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === cur); });
+    badge.textContent = (cur + 1) + "/" + n; badge.style.display = n > 1 ? "" : "none";
+    document.getElementById("prev").style.display = cur > 0 ? "" : "none";
+    document.getElementById("next").style.display = cur < n - 1 ? "" : "none";
+  }
+  function open(i) {
+    var p = P[i]; cur = 0; n = p.s.length;
+    track.innerHTML = p.s.map(function (s) { return '<img src="' + src(s) + '" alt="">'; }).join("");
+    dots.innerHTML = n > 1 ? p.s.map(function () { return "<i></i>"; }).join("") : "";
+    cap.innerHTML = "<b>studio.gt4</b> " + p.c + '<br><span class="tags">' + p.t + '</span><div class="meta">POST ' + String(i + 1).padStart(2, "0") + " · SE PUBLICA EN EL LUGAR " + (P.length - i) + " DE " + P.length + "</div>";
+    post.classList.add("on"); render();
+  }
+  document.getElementById("prev").onclick = function () { if (cur > 0) { cur--; render(); } };
+  document.getElementById("next").onclick = function () { if (cur < n - 1) { cur++; render(); } };
+  document.getElementById("back").onclick = function () { post.classList.remove("on"); };
+  var sx = null;
+  track.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (dx < -40 && cur < n - 1) cur++; if (dx > 40 && cur > 0) cur--; render(); sx = null; });
+  /* ---- destacadas ---- */
+  var H = [
+    { k: "envios", n: "Envíos", s: 2 }, { k: "comprar", n: "Comprar", s: 2 }, { k: "mayor", n: "Por mayor", s: 2 },
+    { k: "original", n: "Original", s: 3 }, { k: "studio", n: "Studio", s: 3 }, { k: "blank", n: "Blank", s: 2 },
+    { k: "kids", n: "Kids", s: 2 }, { k: "clientes", n: "Clientes", s: 0 }
+  ];
+  var D = "assets/ig/destacadas/", hls = document.getElementById("hls"), hlgrid = document.getElementById("hlgrid");
+  var story = document.getElementById("story"), stImg = document.getElementById("stImg"), stBars = document.getElementById("stBars"),
+      stName = document.getElementById("stName"), sh = 0, si = 0, timer = null, DUR = 5000;
+  H.forEach(function (h, i) {
+    var b = document.createElement("button");
+    b.className = "hl" + (h.s ? "" : " off");
+    b.innerHTML = '<i><img src="' + D + "portada-" + h.k + '.jpg" alt=""></i>' + h.n;
+    if (h.s) b.addEventListener("click", function () { openStory(i, 0); });
+    else b.title = "Contenido actual de la cuenta (fotos de clientes)";
+    hls.appendChild(b);
+    for (var j = 0; j < h.s; j++) (function (j) {
+      var t = document.createElement("button");
+      t.innerHTML = '<img src="' + D + h.k + "-" + (j + 1) + '.jpg" alt="" loading="lazy">' + h.n + " " + (j + 1);
+      t.addEventListener("click", function () { openStory(i, j); });
+      hlgrid.appendChild(t);
+    })(j);
+  });
+  function showStory() {
+    var h = H[sh];
+    stImg.src = D + h.k + "-" + (si + 1) + ".jpg";
+    stName.textContent = h.n;
+    stBars.innerHTML = "";
+    for (var j = 0; j < h.s; j++) stBars.innerHTML += "<span><i" + (j < si ? ' style="width:100%"' : "") + "></i></span>";
+    var bar = stBars.children[si].firstChild;
+    bar.style.transition = "none"; bar.style.width = "0";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.transition = "width " + DUR + "ms linear"; bar.style.width = "100%"; }); });
+    clearTimeout(timer); timer = setTimeout(nextStory, DUR);
+  }
+  function openStory(i, j) { sh = i; si = j; story.classList.add("on"); showStory(); }
+  function closeStory() { clearTimeout(timer); story.classList.remove("on"); }
+  function nextStory() {
+    if (si < H[sh].s - 1) { si++; return showStory(); }
+    var k = sh + 1; while (k < H.length && !H[k].s) k++;
+    if (k < H.length) { sh = k; si = 0; showStory(); } else closeStory();
+  }
+  function prevStory() {
+    if (si > 0) { si--; return showStory(); }
+    var k = sh - 1; while (k >= 0 && !H[k].s) k--;
+    if (k >= 0) { sh = k; si = H[k].s - 1; } showStory();
+  }
+  document.getElementById("stNext").onclick = nextStory;
+  document.getElementById("stPrev").onclick = prevStory;
+  document.getElementById("stClose").onclick = closeStory;
+  document.addEventListener("keydown", function (e) {
+    if (!story.classList.contains("on")) return;
+    if (e.key === "ArrowRight") nextStory(); else if (e.key === "ArrowLeft") prevStory(); else if (e.key === "Escape") closeStory();
+  });
+
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      var g = b.getAttribute("data-tab") === "grid";
+      grid.style.display = g ? "" : "none"; document.getElementById("reels").style.display = g ? "none" : "block";
+    });
+  });
+})();
+</script>
+</body>
+</html>

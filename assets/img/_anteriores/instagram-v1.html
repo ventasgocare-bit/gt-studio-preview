@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram GT — Maqueta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --negro:#0A0A0A; --blanco:#FFFFFF; --gris:#EDEDED; --arena:#D9BBA8; --arena-soft:#F5EDE7; --arena-deep:#B8957F; --linea:#DBDBDB; --texto2:#737373; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#F2F2F2; color:var(--negro); font-family:Inter, system-ui, sans-serif; font-size:14px; padding:32px 16px 64px; }
+    h1.page { font-family:Anton, sans-serif; font-weight:400; font-size:44px; letter-spacing:.01em; text-transform:uppercase; text-align:center; }
+    p.sub { text-align:center; color:var(--texto2); margin:6px 0 28px; font-size:13px; }
+    .wrap { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start; }
+
+    /* Teléfono */
+    .phone { width:390px; max-width:100%; background:#fff; border-radius:36px; border:10px solid #111; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.18); }
+    .bar { display:flex; justify-content:space-between; align-items:center; padding:14px 16px 8px; font-weight:600; font-size:16px; }
+    .bar .mono { font-family:"JetBrains Mono", monospace; font-weight:500; font-size:14px; }
+    .head { display:flex; align-items:center; gap:22px; padding:6px 16px 10px; }
+    .avatar { width:86px; height:86px; border-radius:50%; background:var(--negro); display:grid; place-items:center; flex:none; outline:2px solid var(--arena); outline-offset:3px; }
+    .avatar img { width:56%; filter:invert(1); }
+    .stats { display:flex; gap:18px; text-align:center; flex:1; justify-content:space-around; }
+    .stats b { display:block; font-size:16px; }
+    .stats span { font-size:12px; }
+    .bio { padding:0 16px 10px; line-height:1.4; font-size:13px; }
+    .bio b { font-weight:600; }
+    .bio .cat { color:var(--texto2); }
+    .bio .link { color:#00376B; font-weight:500; }
+    .btns { display:flex; gap:6px; padding:0 16px 12px; }
+    .btns span { flex:1; text-align:center; background:#EFEFEF; border-radius:8px; padding:7px 0; font-weight:600; font-size:13px; }
+    .hl { display:flex; gap:12px; padding:4px 16px 14px; overflow-x:auto; }
+    .hl div { text-align:center; font-size:11px; flex:none; }
+    .hl i { display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--negro); border:1px solid var(--linea); outline:1px solid var(--linea); outline-offset:2px; margin-bottom:5px; font-style:normal; font-family:Anton, sans-serif; color:#fff; font-size:10px; letter-spacing:.04em; }
+    .hl i.ar { background:var(--arena); color:var(--negro); }
+    .tabs { display:flex; border-top:1px solid var(--linea); }
+    .tabs span { flex:1; text-align:center; padding:10px 0; font-size:11px; letter-spacing:.08em; color:var(--texto2); font-family:"JetBrains Mono", monospace; }
+    .tabs span.on { color:var(--negro); border-top:1px solid var(--negro); margin-top:-1px; }
+
+    /* Grilla 3:4 */
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .cell { position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--gris); }
+    .cell img { width:100%; height:100%; object-fit:cover; display:block; }
+    .cell .tag { position:absolute; left:6px; bottom:6px; width:14px; height:auto; opacity:.9; }
+    .cell .tag.w { filter:invert(1); }
+    .cell .ico { position:absolute; right:6px; top:6px; width:14px; height:14px; border:2px solid #fff; border-radius:3px; box-shadow:0 0 2px rgba(0,0,0,.4); }
+    .cell .ico.reel { border-radius:50%; }
+    .type { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px; gap:6px; }
+    .type.dark { background:var(--negro); color:#fff; }
+    .type.sand { background:var(--arena); color:var(--negro); }
+    .type .t { font-family:Anton, sans-serif; text-transform:uppercase; font-size:24px; line-height:.95; letter-spacing:.01em; }
+    .type .m { font-family:"JetBrains Mono", monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; }
+    .type.dark .m { color:var(--arena); }
+
+    /* Plantillas */
+    .side { width:520px; max-width:100%; }
+    .side h2 { font-family:Anton, sans-serif; font-weight:400; text-transform:uppercase; font-size:26px; margin:0 0 4px; }
+    .side h2:not(:first-child) { margin-top:28px; }
+    .side p.n { color:var(--texto2); font-size:12px; margin-bottom:12px; }
+    .row { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; }
+    .slide { position:relative; width:150px; aspect-ratio:4/5; flex:none; overflow:hidden; background:var(--gris); border:1px solid var(--linea); }
+    .slide img { width:100%; height:100%; object-fit:cover; display:block; }
+    .slide .ov { position:absolute; left:10px; right:10px; bottom:10px; }
+    .slide .ov .t { font-family:Anton, sans-serif; text-transform:uppercase; font-size:20px; line-height:.95; }
+    .slide .ov .m { font-family:"JetBrains Mono", monospace; font-size:8px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+    .slide .num { position:absolute; right:8px; top:8px; font-family:"JetBrains Mono", monospace; font-size:8px; background:rgba(255,255,255,.85); padding:2px 5px; }
+    .slide.dark { background:var(--negro); color:#fff; }
+    .slide.colors { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#fff; }
+    .slide.colors img { aspect-ratio:auto; }
+    .story { width:120px; aspect-ratio:9/16; }
+    .story .ov { bottom:auto; top:14px; }
+    .poll { position:absolute; color:var(--negro); left:10px; right:10px; bottom:30px; background:#fff; border-radius:8px; padding:6px; font-size:8px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+    .poll b { display:block; margin-bottom:4px; font-size:9px; }
+    .poll span { display:inline-block; width:46%; border:1px solid var(--linea); border-radius:4px; padding:3px 0; margin:1px; }
+    .sw { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+    .sw div { font-size:11px; display:flex; align-items:center; gap:6px; font-family:"JetBrains Mono", monospace; }
+    .sw i { width:28px; height:28px; display:block; border:1px solid var(--linea); }
+    .fonts div { margin-bottom:8px; }
+    .fonts .a { font-family:Anton, sans-serif; font-size:30px; text-transform:uppercase; line-height:1; }
+    .fonts .i { font-size:14px; }
+    .fonts .j { font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.08em; }
+    .note { margin-top:28px; font-size:11px; color:var(--texto2); line-height:1.5; border-top:1px solid var(--linea); padding-top:12px; }
+    @media (max-width:420px) { .phone { border-width:6px; border-radius:24px; } h1.page { font-size:34px; } }
+  </style>
+</head>
+<body>
+  <h1 class="page">GT en Instagram</h1>
+  <p class="sub">Maqueta de perfil y plantillas · propuesta v1 · 02-12-2026 · usuario y bio por confirmar</p>
+
+  <div class="wrap">
+    <!-- PERFIL -->
+    <div class="phone" aria-label="Maqueta del perfil de Instagram">
+      <div class="bar"><span class="mono">@usuario_gt</span><span>☰</span></div>
+      <div class="head">
+        <div class="avatar"><img src="assets/img/logo-monograma.svg" alt="Monograma GT"></div>
+        <div class="stats"><div><b>9</b><span>posts</span></div><div><b>—</b><span>seguidores</span></div><div><b>—</b><span>seguidos</span></div></div>
+      </div>
+      <div class="bio">
+        <b>GT · Ropa urbana</b><br>
+        <span class="cat">Marca de ropa</span><br>
+        Ropa urbana · Chile<br>
+        GT Original · Studio · Blank · Kids Club<br>
+        Detalle y por mayor ↓<br>
+        <span class="link">tienda (link por confirmar)</span>
+      </div>
+      <div class="btns"><span>Seguir</span><span>Mensaje</span><span>WhatsApp</span></div>
+      <div class="hl">
+        <div><i>ORIGINAL</i>Original</div>
+        <div><i>STUDIO</i>Studio</div>
+        <div><i>BLANK</i>Blank</div>
+        <div><i>KIDS</i>Kids</div>
+        <div><i class="ar">MAYOR</i>Mayoristas</div>
+        <div><i>TALLAS</i>Tallas</div>
+        <div><i>ENVÍOS</i>Envíos</div>
+      </div>
+      <div class="tabs"><span class="on">▦ POSTS</span><span>▷ REELS</span><span>☐ ETIQ.</span></div>
+      <div class="grid">
+        <div class="cell"><img src="assets/img/hero-street.webp" alt="Editorial GT Studio en hormigón" style="object-position:50% 30%"><img class="tag w" src="assets/img/logo-monograma.svg" alt=""><span class="ico reel"></span></div>
+        <div class="cell"><img src="assets/img/gt-logo-negra-frente.webp" alt="Polera logo frontal negra"><span class="ico"></span></div>
+        <div class="cell type dark"><span class="m">01 · Poleras</span><span class="t">GT<br>Original</span><span class="m">Bordado propio</span></div>
+
+        <div class="cell"><img src="assets/img/gt-campana-espalda.jpg" alt="GT Original de espaldas" style="object-position:50% 35%"><img class="tag w" src="assets/img/logo-monograma.svg" alt=""><span class="ico reel"></span></div>
+        <div class="cell"><img src="assets/img/pantalon-buzo-negro-frente.webp" alt="Pantalón de buzo"><span class="ico"></span></div>
+        <div class="cell"><img src="assets/img/gt-logo-negra-detalle.webp" alt="Detalle del bordado"><img class="tag w" src="assets/img/logo-monograma.svg" alt=""></div>
+
+        <div class="cell"><img src="assets/img/kids-grupal.webp" alt="GT Kids Club" style="object-position:55% 50%"><span class="ico reel"></span></div>
+        <div class="cell"><img src="assets/img/polera-lisa-crema-look.webp" alt="Conjunto polera lisa + short"><span class="ico"></span></div>
+        <div class="cell type sand"><span class="m">GT Blank</span><span class="t">Mayo&shy;ristas</span><span class="m">Básicas con volumen</span></div>
+      </div>
+    </div>
+
+    <!-- PLANTILLAS -->
+    <div class="side">
+      <h2>Carrusel de producto</h2>
+      <p class="n">4:5 · portada con titular Anton + vistas + colores + cierre</p>
+      <div class="row">
+        <div class="slide"><img src="assets/img/gt-logo-cafe-frente.webp" alt="" style="object-position:50% 100%"><div class="ov" style="top:10px;bottom:auto"><div class="m">GT Original · 01/06</div><div class="t">Polera logo frontal</div></div></div>
+        <div class="slide"><img src="assets/img/gt-logo-cafe-espalda.webp" alt=""><span class="num">02/06</span></div>
+        <div class="slide"><img src="assets/img/gt-logo-cafe-34.webp" alt=""><span class="num">03/06</span></div>
+        <div class="slide"><img src="assets/img/gt-logo-cafe-detalle.webp" alt=""><span class="num">04/06</span><div class="ov" style="color:#fff"><div class="m">El detalle</div><div class="t">Bordado tono sobre tono</div></div></div>
+        <div class="slide colors"><img src="assets/img/gt-logo-negra-frente.webp" alt=""><img src="assets/img/gt-logo-grafito-frente.webp" alt=""><img src="assets/img/gt-logo-cafe-frente.webp" alt=""><img src="assets/img/gt-logo-arena-frente.webp" alt=""><span class="num">05/06</span></div>
+        <div class="slide dark"><div class="ov"><div class="m" style="color:var(--arena)">Disponible</div><div class="t">4 colores.<br>Link en la bio.</div></div><span class="num" style="background:var(--arena)">06/06</span></div>
+      </div>
+
+      <h2>Historias</h2>
+      <p class="n">9:16 · encuestas, producto, mayoristas</p>
+      <div class="row">
+        <div class="slide story"><img src="assets/img/kids-polera-fucsia-frente.webp" alt=""><div class="ov"><div class="m">GT Kids Club</div><div class="t">5 colores</div></div><div class="poll"><b>¿Cuál te llevas?</b><span>Fucsia</span><span>Crema</span></div></div>
+        <div class="slide story dark"><div class="ov"><div class="m" style="color:var(--arena)">GT Blank</div><div class="t">Por mayor</div></div><div class="poll" style="bottom:20px"><b>Cotiza por WhatsApp</b>Número por confirmar</div></div>
+        <div class="slide story"><img src="assets/img/hero-campana.webp" alt="" style="object-position:50% 30%"><div class="ov" style="color:#fff"><div class="m">Nuevo</div><div class="t">GT Studio</div></div></div>
+      </div>
+
+      <h2>Identidad</h2>
+      <p class="n">La misma de la web</p>
+      <div class="sw">
+        <div><i style="background:#0A0A0A"></i>NEGRO</div>
+        <div><i style="background:#EDEDED"></i>GRIS ESTUDIO</div>
+        <div><i style="background:#FFFFFF"></i>BLANCO</div>
+        <div><i style="background:#D9BBA8"></i>ARENA</div>
+        <div><i style="background:#F5EDE7"></i>ARENA SUAVE</div>
+      </div>
+      <div class="fonts" style="margin-top:14px">
+        <div class="a">Anton — titulares</div>
+        <div class="i">Inter — textos y precios</div>
+        <div class="j">JETBRAINS MONO — CÓDIGOS 01/04</div>
+      </div>
+
+      <p class="note">Maqueta para aprobar el estilo; no es la cuenta real. Usuario, bio, WhatsApp y link están pendientes (P-04, P-29). Las fotos son imágenes generadas con IA (Artlist), provisionales hasta la sesión de fotos real (P-40). Estrategia completa: <b>01-BRANDING/instagram/ESTRATEGIA-INSTAGRAM-GT.md</b>.</p>
+    </div>
+  </div>
+</body>
+</html>

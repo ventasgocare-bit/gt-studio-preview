@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GT — Prototipo home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tipografías PROVISIONALES (P-42): Anton (display condensada) + Inter (texto) + JetBrains Mono (códigos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/gt.css?v=20261130">
+  <script defer src="assets/js/gt.js?v=20261130"></script>
+</head>
+<body>
+
+<!-- ============ 1. BARRA DE ANUNCIO + HEADER ============ -->
+
+<header class="header" data-header>
+  <div class="header__inner">
+    <button class="header__burger" aria-label="Abrir menú" aria-expanded="false" data-menu-open>
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav nav--left" aria-label="Principal">
+      <div class="nav__item has-drop">
+        <a href="#lineas">Tienda</a>
+        <div class="drop drop--mega">
+          <div class="drop__inner">
+            <a href="gt.html"><small>01</small>GT Original</a>
+            <a href="gt-studio.html"><small>02</small>GT Studio</a>
+            <a href="gt-kids-club.html"><small>03</small>GT Kids Club</a>
+            <a href="#lineas"><small>04</small>GT Blank</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a href="#gt">Lookbook</a></div>
+      <div class="nav__item"><a href="#mayoristas">Mayoristas</a></div>
+    </nav>
+
+    <a href="#top" class="logo logo--mark" aria-label="GT — inicio"><span class="mono" role="img" aria-label="GT"></span></a>
+
+    <nav class="nav nav--right" aria-label="Utilidades">
+      <button class="icon-btn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn hide-sm" aria-label="Cuenta">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn cart" aria-label="Carrito (0)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart__count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Menú móvil a pantalla completa -->
+<div class="mmenu" data-menu aria-hidden="true">
+  <div class="mmenu__top">
+    <span class="logo logo--mark logo--sm"><span class="mono" role="img" aria-label="GT"></span></span>
+    <button class="mmenu__close" aria-label="Cerrar menú" data-menu-close>Cerrar ✕</button>
+  </div>
+  <nav class="mmenu__lines">
+    <a href="gt.html" class="mline mline--gt"><span class="mline__n">01</span><span class="mline__t">GT Original</span><span class="mline__s">Oversize · Semi Oversize · Regular</span></a>
+    <a href="gt-studio.html" class="mline mline--studio"><span class="mline__n">02</span><span class="mline__t">GT Studio</span><span class="mline__s">Poleras · Buzos · Conjuntos</span></a>
+    <a href="gt-kids-club.html" class="mline mline--kids"><span class="mline__n">03</span><span class="mline__t">GT Kids Club</span><span class="mline__s">Unisex 4–8 años</span></a>
+    <a href="#lineas" class="mline mline--blank"><span class="mline__n">04</span><span class="mline__t">GT Blank</span><span class="mline__s">Poleras básicas</span></a>
+  </nav>
+  <nav class="mmenu__links">
+    <a href="#gt">Lookbook</a>
+    <a href="#mayoristas">Mayoristas</a>
+    <a href="#footer">Ayuda</a>
+    <a href="#footer">Mi cuenta</a>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============ 2. HERO ============ -->
+<section class="hero" aria-label="Portada">
+  <div class="hero__media" data-parallax>
+    <picture><source media="(max-width: 700px)" srcset="assets/img/cl-studio-cordillera.webp"><img src="assets/img/cl-hero-cordillera.webp" alt="Modelo con polera negra y short de buzo crema GT Studio en una terraza de hormigón con la cordillera de los Andes y Santiago de fondo" fetchpriority="high" style="object-position:50% 50%"></picture>
+  </div>
+  <span class="chip chip--render hero__chip note">Imagen generada con IA (Artlist) · provisional (P-40)</span>
+
+  <div class="hero__content">
+    <p class="hero__kicker">Poleras, buzos y conjuntos</p>
+    <h1 class="hero__title"><span class="line"><span>GT Studio</span></span></h1>
+    <a href="gt-studio.html" class="btn-frame">[ Ver colección ]</a>
+  </div>
+</section>
+
+<!-- ============ 5. PRODUCTOS DESTACADOS ============ -->
+<section class="products section--black" id="destacados" aria-labelledby="pr-t">
+  <div class="wrap">
+    <header class="products__head">
+      <h2 id="pr-t" class="products__title">Destacados</h2>
+      <div class="slider-ctrl">
+        <button class="slider-btn" data-slide="-1" aria-label="Anterior">←</button>
+        <button class="slider-btn" data-slide="1" aria-label="Siguiente">→</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="slider" data-slider>
+    <ul class="slider__track">
+      <li class="pcard reveal">
+        <a href="producto-short-logo-trasero.html" class="pcard__media">
+          <img src="assets/img/short-logo-espalda.jpg" alt="Short de buzo negro con logo trasero bordado" loading="lazy">
+          <img class="pcard__alt" src="assets/img/short-logo-frente.jpg" alt="" loading="lazy">
+          <span class="pcard__line">GT Studio</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Short de buzo logo trasero</p>
+          <p class="code note">SKU pendiente (P-30)</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm"><span style="--c:#111111" title="Negro"></span></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-conjunto.html" class="pcard__media">
+          <img src="assets/img/r-conjunto-34.webp" alt="Conjunto polera negra y short crema, vista tres cuartos" loading="lazy">
+          <img class="pcard__alt" src="assets/img/r-conjunto-espalda.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Studio</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Conjunto polera + short</p>
+          <p class="code note">SKU pendiente · piezas por confirmar (P-15)</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm"><span style="--c:#0A0A0A" title="Negro"></span><span style="--c:#EFE6CF" title="Crema"></span></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="#destacados" class="pcard__media">
+          <img src="assets/img/blank-negro.webp" alt="Polera básica GT Blank" loading="lazy" data-swatch-img>
+          <img class="pcard__alt" src="assets/img/blank-beige.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Blank</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Polera básica</p>
+          <p class="code note">SKU pendiente (P-30)</p>
+          <p class="pcard__price">Precio por confirmar · cotizar por mayor</p>
+          <div class="swatches swatches--sm swatches--pick" data-swatches>
+            <button style="--c:#0A0A0A" title="Negro" data-img="assets/img/blank-negro.webp" class="is-active"></button><button style="--c:#1B2238" title="Azul marino" data-img="assets/img/blank-marino.webp"></button><button style="--c:#DCCBA8" title="Beige" data-img="assets/img/blank-beige.webp"></button><button style="--c:#FFFFFF" title="Blanco" data-img="assets/img/blank-blanco.webp"></button><button style="--c:#D81B60" title="Fucsia" data-img="assets/img/blank-fucsia.webp"></button><button style="--c:#F4C6D0" title="Rosado claro" data-img="assets/img/blank-rosado.webp"></button>
+          </div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-short-liso.html" class="pcard__media">
+          <img src="assets/img/short-liso-negro-frente.webp" alt="Short de buzo liso negro" loading="lazy" data-swatch-img>
+          <img class="pcard__alt" src="assets/img/short-liso-negro-34.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Studio</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Short de buzo liso</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm swatches--pick" data-swatches><button style="--c:#111111" title="Negro" data-img="assets/img/short-liso-negro-frente.webp" data-alt="assets/img/short-liso-negro-34.webp" class="is-active"></button><button style="--c:#1F2A44" title="Azul marino" data-img="assets/img/short-liso-azul-marino-frente.webp" data-alt="assets/img/short-liso-azul-marino-34.webp"></button><button style="--c:#A9CDEB" title="Celeste" data-img="assets/img/short-liso-celeste-frente.webp" data-alt="assets/img/short-liso-celeste-34.webp"></button></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-pantalon-buzo.html" class="pcard__media">
+          <img src="assets/img/pantalon-buzo-negro-frente.webp" alt="Pantalón de buzo negro pierna ancha" loading="lazy">
+          <img class="pcard__alt" src="assets/img/pantalon-buzo-negro-espalda.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Studio</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Pantalón de buzo</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm"><span style="--c:#111111" title="Negro"></span></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-polera-logo-frontal.html" class="pcard__media">
+          <img src="assets/img/gt-logo-negra-frente.webp" alt="Polera logo frontal GT negra" loading="lazy" data-swatch-img>
+          <img class="pcard__alt" src="assets/img/gt-logo-negra-34.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Original</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Polera logo frontal</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm swatches--pick" data-swatches><button style="--c:#111111" title="Negra" data-img="assets/img/gt-logo-negra-frente.webp" data-alt="assets/img/gt-logo-negra-34.webp" class="is-active"></button><button style="--c:#4A4A4D" title="Grafito" data-img="assets/img/gt-logo-grafito-frente.webp" data-alt="assets/img/gt-logo-grafito-34.webp"></button><button style="--c:#7A5B47" title="Café" data-img="assets/img/gt-logo-cafe-frente.webp" data-alt="assets/img/gt-logo-cafe-34.webp"></button><button style="--c:#D8C8AE" title="Arena" data-img="assets/img/gt-logo-arena-frente.webp" data-alt="assets/img/gt-logo-arena-34.webp"></button></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-polera-oversize.html" class="pcard__media pcard__media--dark">
+          <img src="assets/img/gt-oversize-espalda.webp" alt="Polera oversize GT negra con bordado dorado en la espalda" loading="lazy">
+          <img class="pcard__alt" src="assets/img/cl-original-mirador.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Original</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Polera oversize bordado dorado</p>
+          <p class="pcard__price">Precio por confirmar</p>
+          <div class="swatches swatches--sm"><span style="--c:#0A0A0A" title="Negro"></span></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-polera-kids.html" class="pcard__media">
+          <img src="assets/img/kids-life-crema-1.jpg" alt="Polera Kids crema" loading="lazy" data-swatch-img style="object-position:50% 22%">
+          <img class="pcard__alt" src="assets/img/kids-polera-crema-frente.webp" alt="" loading="lazy">
+          <span class="pcard__line">GT Kids Club</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Polera Kids</p>
+          <p class="pcard__price">Precio por confirmar · cotizar por mayor</p>
+          <div class="swatches swatches--sm swatches--pick" data-swatches><button class="is-active" style="--c:#EFE3CF" title="Crema" data-img="assets/img/kids-life-crema-1.jpg" data-alt="assets/img/kids-polera-crema-frente.webp"></button><button style="--c:#F4C6D0" title="Rosada" data-img="assets/img/kids-polera-rosada-frente.webp" data-alt="assets/img/kids-polera-rosada-34.webp"></button><button style="--c:#FFFFFF" title="Blanca" data-img="assets/img/kids-polera-blanca-frente.webp" data-alt="assets/img/kids-polera-blanca-34.webp"></button><button style="--c:#E0157A" title="Fucsia" data-img="assets/img/kids-life-fucsia-1.jpg" data-alt="assets/img/kids-polera-fucsia-frente.webp"></button><button style="--c:#111111" title="Negro" data-img="assets/img/kids-life-negro-1.jpg" data-alt="assets/img/kids-polera-negro-frente.webp"></button></div>
+        </div>
+      </li>
+
+      <li class="pcard reveal">
+        <a href="producto-conjunto-kids.html" class="pcard__media">
+          <img src="assets/img/kids-conjunto-sentado.webp" alt="Niño con conjunto Kids rosado y negro" loading="lazy" style="object-position:38% 50%">
+          <img class="pcard__alt" src="assets/img/kids-conjunto-espalda.webp" alt="" loading="lazy" style="object-position:50% 30%">
+          <span class="pcard__line">GT Kids Club</span>
+        </a>
+        <div class="pcard__info">
+          <p class="pcard__name">Conjunto Kids</p>
+          <p class="pcard__price">Precio por confirmar · cotizar por mayor</p>
+          <div class="swatches swatches--sm"><span style="--c:#F4C6D0" title="Rosado"></span><span style="--c:#0A0A0A" title="Negro"></span></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <div class="slider__progress"><span data-slider-progress></span></div>
+  </div>
+</section>
+
+
+<!-- Franja en movimiento -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>GT Original</span><i>/</i><span>GT Studio</span><i>/</i><span>GT Kids Club</span><i>/</i><span>GT Blank</span><i>/</i>
+    <span>GT Original</span><i>/</i><span>GT Studio</span><i>/</i><span>GT Kids Club</span><i>/</i><span>GT Blank</span><i>/</i>
+    <span>GT Original</span><i>/</i><span>GT Studio</span><i>/</i><span>GT Kids Club</span><i>/</i><span>GT Blank</span><i>/</i>
+    <span>GT Original</span><i>/</i><span>GT Studio</span><i>/</i><span>GT Kids Club</span><i>/</i><span>GT Blank</span><i>/</i>
+  </div>
+</div>
+
+<!-- ============ 3. LAS CUATRO LÍNEAS ============ -->
+<section class="lines2" id="lineas" aria-labelledby="lineas-t">
+  <div class="wrap lines2__head"><h2 id="lineas-t" class="products__title lines2__title">Compra por línea</h2></div>
+  <div class="wrap tiles">
+  <a href="gt.html" class="tile reveal">
+    <div class="tile__media tile__media--photo"><img src="assets/img/cl-original-mirador.webp" alt="Modelo de espaldas con polera oversize GT de bordado dorado en un mirador sobre Santiago" loading="lazy" style="object-position:50% 50%"><span class="chip chip--render">Imagen IA</span></div>
+    <div class="tile__txt"><h2 class="tile__name">GT Original</h2><span class="tile__sub">Poleras</span></div>
+  </a>
+  <a href="gt-studio.html" class="tile reveal">
+    <div class="tile__media tile__media--photo"><img src="assets/img/cl-studio-sanhattan.webp" alt="Modelo con conjunto GT Studio en Sanhattan, Santiago" loading="lazy" style="object-position:50% 40%"><span class="chip chip--render">Imagen IA</span></div>
+    <div class="tile__txt"><h2 class="tile__name">GT Studio</h2><span class="tile__sub">Poleras, buzos y conjuntos</span></div>
+  </a>
+  <a href="gt-kids-club.html" class="tile reveal">
+    <div class="tile__media tile__media--photo"><img src="assets/img/cl-kids-lastarria.webp" alt="Niños con poleras GT Kids Club en Barrio Lastarria, Santiago" loading="lazy" style="object-position:50% 60%"><span class="chip chip--render">Imagen IA</span></div>
+    <div class="tile__txt"><h2 class="tile__name">GT Kids Club</h2><span class="tile__sub">Infantil 4–8 años</span></div>
+  </a>
+  <a href="#lineas" class="tile reveal">
+    <div class="tile__media tile__media--photo"><img src="assets/img/cl-blank-italia.webp" alt="Modelo con polera básica GT Blank azul marino en Barrio Italia, Santiago" loading="lazy" style="object-position:50% 40%"><span class="chip chip--render">Imagen IA</span></div>
+    <div class="tile__txt"><h2 class="tile__name">GT Blank</h2><span class="tile__sub">Básicas con volumen</span></div>
+  </a>
+  </div>
+</section>
+
+<!-- ============ 4. LOOKBOOK GT STUDIO ============ -->
+<section class="look" id="gt" aria-labelledby="ed-t">
+  <div class="look__media reveal">
+    <img src="assets/img/cl-original-mirador.webp" alt="Modelo de espaldas con polera oversize GT de bordado dorado en un mirador sobre Santiago" loading="lazy" data-parallax-img style="object-position:50% 45%">
+    <span class="chip chip--render">Imagen generada con IA (Artlist) · provisional</span>
+  </div>
+  <div class="look__txt reveal">
+    <p class="hero__kicker">Poleras</p>
+    <h2 id="ed-t" class="look__title">GT<br>Original</h2>
+    <p class="look__lead">Oversize · Semi Oversize · Regular</p>
+    <a href="gt.html" class="btn-frame">[ Ver GT Original ]</a>
+  </div>
+</section>
+
+<!-- ============ 5. MAYORISTAS ============ -->
+<section class="wh" id="mayoristas" aria-labelledby="wh-t">
+  <div class="wrap wh__inner reveal">
+    <p class="hero__kicker">Venta por mayor</p>
+    <h2 id="wh-t" class="wh__title">Mayoristas</h2>
+    <p class="wh__lead">Catálogo, cotización y atención directa por WhatsApp para tiendas y emprendedores.</p>
+    <div class="wh__ctas">
+      <a href="#mayoristas" class="btn-frame">[ Catálogo mayorista ]</a>
+      <a href="#mayoristas" class="btn-frame btn-frame--solid">[ Cotizar por WhatsApp ]</a>
+    </div>
+    <p class="micro note">WhatsApp pendiente (P-29). Mínimos, precios y condiciones no se publican hasta confirmarse (P-23 a P-28).</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 7. FOOTER ============ -->
+<footer class="footer section--white" id="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__col">
+      <p class="footer__h">Líneas</p>
+      <a href="gt.html">GT Original</a><a href="gt-studio.html">GT Studio</a><a href="gt-kids-club.html">GT Kids Club</a><a href="#lineas">GT Blank</a><a href="#gt">Lookbook</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Ayuda</p>
+      <a href="#footer">Guía de tallas</a><a href="#footer">Envíos</a><a href="#footer">Cambios y devoluciones</a><a href="#footer">Preguntas frecuentes</a><a href="#footer">Contacto</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Mayoristas</p>
+      <a href="#mayoristas">Catálogo mayorista</a><a href="#mayoristas">Solicitar cotización</a><a href="#mayoristas">Condiciones</a>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Contacto</p>
+      <a href="#mayoristas">WhatsApp<span class="note"> (P-29)</span></a>
+      <a href="#footer">Instagram<span class="note"> (pendiente)</span></a>
+      <span class="muted note">Medios de pago por definir (P-50)</span>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <span>© 2026 GT<span class="note"> · Razón social pendiente (P-02)</span></span>
+    <span><a href="#footer">Términos</a> · <a href="#footer">Privacidad</a></span>
+  </div>
+  <div class="footer__mark footer__mark--img reveal" aria-hidden="true"><span class="mono"></span><span class="footer__word">GT</span></div>
+</footer>
+
+<button class="proto-badge" data-review aria-pressed="false">Prototipo v0.2 · ver notas</button>
+
+</body>
+</html>
